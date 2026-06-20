@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo Movimiento - Inventario Bodega{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4"><i class="bi bi-arrow-left-right"></i> Nuevo Movimiento</h2>
+
+<div class="card border-0 shadow-sm" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Producto</label>
+        <select name="producto_id" class="form-select" required>
+          <option value="" disabled selected>Seleccione un producto</option>
+          {% for p in productos %}
+            <option value="{{ p.id }}">{{ p.codigo }} - {{ p.nombre }} (Stock actual: {{ p.stock }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Tipo de Movimiento</label>
+        <div class="d-flex gap-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="tipo" id="tipoEntrada" value="ENTRADA" checked>
+            <label class="form-check-label" for="tipoEntrada">
+              <i class="bi bi-box-arrow-in-down text-success"></i> Entrada
+            </label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="tipo" id="tipoSalida" value="SALIDA">
+            <label class="form-check-label" for="tipoSalida">
+              <i class="bi bi-box-arrow-up text-danger"></i> Salida
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Cantidad</label>
+        <input type="number" name="cantidad" class="form-control" min="1" required placeholder="Ej: 10">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Observación</label>
+        <textarea name="observacion" class="form-control" rows="2"
+                  placeholder="Ej: Recepción de proveedor, despacho a sucursal, ajuste, etc."></textarea>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle"></i> Registrar Movimiento
+        </button>
+        <a href="{{ url_for('movimiento.listar') }}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

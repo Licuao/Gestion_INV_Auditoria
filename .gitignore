@@ -1,0 +1,30 @@
+# Entorno virtual
+venv/
+env/
+.venv/
+
+# Python compilado / cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Base de datos local (se genera automáticamente al ejecutar la app)
+app/database/*.db
+app/database/*.sqlite3
+
+# Variables de entorno / secretos
+.env
+.flaskenv
+
+# Archivos de IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

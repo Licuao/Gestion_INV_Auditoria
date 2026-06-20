@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}{% if es_edicion %}Editar{% else %}Nuevo{% endif %} Producto{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">
+  <i class="bi bi-box-seam"></i>
+  {% if es_edicion %}Editar Producto{% else %}Nuevo Producto{% endif %}
+</h2>
+
+<div class="card border-0 shadow-sm" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Código</label>
+        <input type="text" name="codigo" class="form-control" required
+               value="{{ valores.codigo }}" placeholder="Ej: ELEC-003">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required
+               value="{{ valores.nombre }}" placeholder="Ej: Monitor 24 pulgadas">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Categoría</label>
+        <select name="categoria_id" class="form-select" required>
+          <option value="" disabled {% if not valores.categoria_id %}selected{% endif %}>Seleccione una categoría</option>
+          {% for c in categorias %}
+            <option value="{{ c.id }}" {% if valores.categoria_id|string == c.id|string %}selected{% endif %}>
+              {{ c.nombre }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">
+            Stock {% if es_edicion %}<small class="text-muted">(solo lectura)</small>{% endif %}
+          </label>
+          <input type="number" name="stock" class="form-control" min="0"
+                 value="{{ valores.stock }}" {% if es_edicion %}readonly{% endif %}>
+          {% if es_edicion %}
+          <div class="form-text">El stock se modifica únicamente mediante movimientos de inventario.</div>
+          {% endif %}
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Stock Mínimo</label>
+          <input type="number" name="stock_minimo" class="form-control" min="0" required
+                 value="{{ valores.stock_minimo }}">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Precio (CLP)</label>
+          <input type="number" name="precio" class="form-control" min="0" step="1" required
+                 value="{{ valores.precio }}">
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle"></i> Guardar
+        </button>
+        <a href="{{ url_for('producto.listar') }}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

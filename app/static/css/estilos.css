@@ -1,0 +1,21 @@
+/* Estilos personalizados del Sistema de Inventario */
+
+body {
+    background-color: #f4f6f9;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.card {
+    border-radius: 0.6rem;
+}
+
+.table code {
+    font-size: 0.85rem;
+}
+
+footer {
+    border-top: 1px solid #e0e0e0;
+}
